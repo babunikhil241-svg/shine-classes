@@ -1,0 +1,1529 @@
+/* --- Existing Animations (Keep as it is) --- */
+.App {
+  min-height: 100vh;
+  animation: pageFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive Navbar Fix --- */
+.navbar {
+  position: sticky;
+  /* Isko sticky ya fixed rakhein */
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  animation: navbarSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+  transition: all 0.3s ease;
+}
+
+/* --- Responsive Footer Fix --- */
+.footer {
+  background-color: #0c0c0cd5;
+  color: #fff;
+  padding: 50px 5% 20px;
+  /* Padding kam ki hai mobile ke liye */
+}
+
+.footer-content {
+  display: grid;
+  /* Flex se Grid switch kiya for better control */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.footer-section {
+  width: 100%;
+}
+
+/* Quick Links Fix */
+.quick-links-container {
+  display: flex;
+  flex-wrap: wrap;
+  /* Takki links overlap na karein */
+  gap: 20px;
+}
+
+/* --- Dark Mode & Theme Toggle Button Styling --- */
+.theme-toggle-btn {
+  background: white;
+  border: 2px solid #2c3e50;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  margin-left: 15px;
+}
+
+body.dark-mode .theme-toggle-btn {
+  background: #333;
+  border-color: #f1c40f;
+  box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+}
+
+/* --- MEDIA QUERIES (Responsiveness) --- */
+
+/* Tablet & Mobile Layout */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 20px 20px;
+    text-align: center;
+    /* Center text on mobile */
+  }
+
+  .footer-heading {
+    display: block;
+    margin: 0 auto 20px auto;
+  }
+
+  .quick-links-container {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .footer-section {
+    min-width: 100%;
+    /* Full width on mobile */
+  }
+
+  .scroll-top {
+    position: fixed;
+    /* Mobile pe corner mein fix rahega */
+    right: 20px;
+    bottom: 20px;
+  }
+
+  /* Navbar menu items on mobile */
+  .nav-menu {
+    flex-direction: column;
+    background: #111;
+    /* Dark background for mobile menu */
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: none;
+    /* Default hide, handle via JS/React State */
+  }
+
+  .nav-menu.nav-menu-open {
+    display: flex;
+  }
+
+  .theme-toggle-li {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 480px) {
+  .typewriter-main {
+    font-size: 1.5rem;
+    /* Heading choti ki mobile ke liye */
+  }
+
+  .course-card {
+    margin: 10px 0;
+  }
+}
+/* Container */
+.fab-container {
+  position: fixed;
+  bottom: 88px;
+  right: 47px;
+  z-index: 10000;
+}
+
+/* Main Button */
+.fab-main-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
+  transition: 0.4s;
+}
+
+/* Round Options Styling */
+.fab-item {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  opacity: 0;
+  visibility: hidden;
+  text-decoration: none;
+  z-index: 1;
+  border: none;
+}
+
+.fab-label {
+  position: absolute;
+  font-size: 10px;
+  bottom: -18px;
+  font-weight: bold;
+  color: #333;
+  background: rgba(255,255,255,0.8);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+/* Position Calculations (Circular) */
+.fab-active .fab-item {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* Circular positions for 6 items */
+.fab-active .pos-1 { transform: translate(-100px, -110px); } /* Top-Left High */
+.fab-active .pos-2 { transform: translate(-25px, -140px); }  /* Top-Center */
+.fab-active .pos-3 { transform: translate(-150px, -45px); }  /* Middle-Left High */
+.fab-active .pos-4 { transform: translate(-140px, 45px); }   /* Middle-Left Low */
+.fab-active .pos-5 { transform: translate(-90px, 110px); }   /* Bottom-Left */
+.fab-active .pos-6 { transform: translate(50px, -110px); }   /* Top-Right (optional) */
+
+/* Label styling slightly smaller for 6 items */
+.fab-label {
+    position: absolute;
+    font-size: 9px;
+    bottom: -20px;
+    white-space: nowrap;
+    background: var(--card-bg);
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+/* Section ID fix for scroll */
+#testimonials {
+  scroll-margin-top: 100px; /* Navbar ke niche space dene ke liye */
+}
+/* --- Other Styles (Restored) --- */
+.navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #1e3a8a, #10b981, #059669, #f59e0b);
+  background-size: 300% 300%;
+  animation: coachingFlow 12s ease-in-out infinite;
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.course-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+body.dark-mode .course-card {
+  background: #1e1e1e;
+  color: white;
+}
+
+/* App.css */
+
+.hero-content {
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Main Title Typing Effect */
+.typewriter-main {
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0 auto;
+  letter-spacing: 0.15em;
+
+  /* White-Silver Gradient */
+  background: linear-gradient(to right, #ffffff, #8ecae6, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+
+  /* Cursor Effect */
+  ;
+
+  /* Animations: 
+       1. typing: Text ko reveal karega (25 characters ke liye 25 steps)
+       2. blink: Cursor ko chamkayega
+       3. shine: Gradient ko move karega */
+  animation:
+    typing-main 5s steps(210, end) infinite alternate,
+    blink-cursor 0.75s step-end infinite,
+    shine-move 3s linear infinite;
+}
+
+/* Subtitle Letter Animation */
+.subtitle-reveal {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: #d1d1d1;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.letter-pop {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: letter-fade-in 0.6s forwards;
+}
+
+/* Keyframes */
+@keyframes typing-main {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-cursor {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: #ffffff;
+  }
+}
+
+@keyframes shine-move {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes letter-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+/* Target the image inside the logo container */
+.logo img {
+  height: 100%;
+  /* Fills the 50px height of the parent */
+  width: auto;
+  /* Keeps aspect ratio intact */
+  display: block;
+  /* Removes weird bottom whitespace */
+  object-fit: contain;
+  /* Ensures the whole logo fits without clipping */
+  margin-left: -50px;
+}
+
+.section.testimonials {
+  padding: 30px 20px;
+  max-height: 460px;
+  overflow-y: auto;
+  background-color: #fff;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.testimonials-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+}
+
+.testimonial {
+  background: #f8f9fa;
+  padding: 16px 18px;
+  border-radius: 12px;
+  max-width: 320px;
+  text-align: center;
+  flex: 1 1 280px;
+}
+
+/* circular avatar with nice hover effect */
+.testimonial-avatar {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border: 3px solid #007bff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.2);
+}
+
+.testimonial-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 8px rgba(0, 123, 255, 0.25);
+}
+
+.testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* hover details – circle ke upar show hoga (andar nahi) */
+.hover-details {
+  position: absolute;
+  left: 50%;
+  top: -64px;
+  transform: translateX(-50%);
+  width: 180px;
+
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  z-index: 1000;
+}
+
+.testimonial-avatar:hover .hover-details {
+  opacity: 1;
+}
+
+
+
+.hover-details .name {
+  font-weight: bold;
+}
+
+.hover-details .course {
+  font-size: 0.8rem;
+}
+
+.hover-details .rating {
+  font-size: 0.9rem;
+}
+
+/* testimonial text */
+.testimonial p {
+  margin: 8px 0 6px 0;
+  font-style: italic;
+}
+
+.testimonial span {
+  font-weight: 600;
+  color: #333;
+}
+
+
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-menu li {
+  list-style: none;
+}
+
+.nav-menu a {
+  color: #333;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.nav-menu a:hover {
+  background: #f0f0f0;
+  color: #ff6b6b;
+}
+
+/* Hero */
+.hero {
+  height: 88vh;
+  /* Added a black gradient overlay before the image URL */
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('student.jpg') no-repeat center center;
+  background-size: cover;
+
+  /* Removed opacity: .8 so the background is solid and dark */
+  opacity: .93;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgb(16, 210, 100);
+  padding-top: 80px;
+}
+
+
+/* Added text-shadow for extra clarity on the letters */
+.hero-content h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: white;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: white;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+}
+
+/* Sections */
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.course-card {
+  background: rgb(197, 191, 191);
+  border-radius: 20px;
+  padding: 2rem;
+  color: #070707;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+}
+
+.course-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.quick-links-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-decoration: none;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.quick-link:hover {
+  transform: translateX(10px);
+}
+
+
+/* Add to your existing App.css */
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #333;
+  transition: 0.3s;
+  position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 3px;
+  background: #333;
+  left: 0;
+  transition: 0.3s;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+
+.hamburger::after {
+  top: 8px;
+}
+
+.hamburger.open {
+  background: transparent;
+}
+
+.hamburger.open::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.hamburger.open::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Hero Buttons */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cta-secondary {
+  padding: 1rem 2rem;
+  border: 2px solid white;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.cta-secondary:hover {
+  background: white;
+  color: #667eea;
+}
+
+/* Testimonials */
+.testimonials {
+  background: linear-gradient(135deg, #b12ec0 0%, #6a00b6 100%);
+  color: white;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+
+}
+
+/* Student Success section – professional dark blue + black gradient */
+.section.testimonials {
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #6565f0 0%, #b8afb9 40%, #c0a132 100%);
+  color: #e0e0ff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* section title – soft white */
+.section.testimonials .section-title {
+  margin-bottom: 16px;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+}
+
+/* testimonials layout */
+.testimonials-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+}
+
+/* individual testimonial card */
+.testimonial {
+  background: rgba(15, 25, 45, 0.75);
+  padding: 16px 18px;
+  border-radius: 14px;
+  max-width: 320px;
+  text-align: center;
+  flex: 1 1 280px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(70, 130, 220, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* card hover – light lift + nicer shadow */
+.testimonial:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* soft yellow / golden light from top on hover */
+.testimonial::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: radial-gradient(ellipse at top,
+      rgba(255, 240, 180, 0.5),
+      /* soft yellow */
+      rgba(255, 230, 150, 0.3),
+      transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.testimonial:hover::before {
+  opacity: 1;
+  animation: fadeTopLight 0.7s ease-in-out infinite alternate;
+}
+
+/* subtle animation for top light */
+@keyframes fadeTopLight {
+  0% {
+    top: -100%;
+    opacity: 0;
+  }
+
+  100% {
+    top: -50px;
+    opacity: 0.75;
+  }
+}
+
+/* avatar – clean blue border */
+.testimonial-avatar {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  border: 3px solid #4a90e2;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(74, 144, 226, 0.4);
+  cursor: pointer;
+}
+
+.testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* hover details (name, course, rating) */
+.hover-details {
+  position: absolute;
+  left: 50%;
+  top: -64px;
+  transform: translateX(-50%);
+  width: 170px;
+  background: rgba(0, 0, 0, 0.92);
+  color: #ffe6a7;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.testimonial-avatar:hover+.hover-details,
+.testimonial-avatar:hover .hover-details {
+  opacity: 1;
+}
+
+/* testimonial text styling */
+.testimonial p {
+  margin: 8px 0 4px 0;
+  font-style: italic;
+  color: #d0e0ff;
+}
+
+.testimonial span {
+  font-weight: 600;
+  color: #f0e6a0;
+}
+
+.testimonial p {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.testimonial span {
+  font-weight: bold;
+  color: #ffd700;
+}
+
+/* Course Price */
+.course-price {
+  display: block;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.testimonial {
+  background: rgba(40, 36, 44, 0.85);
+  /* और transparent */
+  backdrop-filter: blur(10px);
+  /* glass effect */
+  border: 1px solid rgba(100, 150, 255, 0.2);
+}
+
+
+/* Quick Links Buttons */
+.quick-links button {
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.whatsapp {
+  background: #25D366 !important;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  background: white;
+  max-width: 500px;
+  width: 90%;
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.modal h3 {
+  margin-bottom: 1.5rem;
+  color: #333;
+  text-align: center;
+}
+
+/* Forms */
+.contact-form,
+.admission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.admission-form input,
+.contact-form textarea,
+.admission-form select {
+  padding: 1rem;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.admission-form input:focus,
+.contact-form textarea:focus,
+.admission-form select:focus {
+  outline: none;
+  border-color: #4ecdc4;
+}
+
+.contact-form button,
+.admission-form button {
+  padding: 1rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Mock Test */
+.mocktest-modal {
+  max-width: 600px;
+}
+
+.mocktest-content {
+  line-height: 1.6;
+}
+
+.question {
+  margin-bottom: 2rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.options label {
+  padding: 0.8rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.options label:hover {
+  background: #e9ecef;
+}
+
+.mocktest-submit {
+  width: 100%;
+}
+
+/* Contact Info */
+.contact-info p {
+  margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+  }
+
+  .nav-menu-open {
+    transform: translateY(0);
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Light Mode Variables (Default) */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --nav-bg: #f8f9fa;
+  --card-bg: #ffffff;
+}
+
+/* Dark Mode Colors */
+body.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --nav-bg: #1f1f1f;
+  --card-bg: #1e1e1e;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.App {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.navbar {
+  background-color: var(--nav-bg) !important;
+}
+
+.course-card,
+.testimonial,
+.quick-link {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border: 1px solid #444;
+  /* Dark mode mein thoda border */
+}
+
+.theme-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn {
+  background: #ced5bf;
+  border: 2px solid #2c3e50;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-left: 15px;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Dark mode mein button ka look */
+body.dark-mode .theme-toggle-btn {
+  background: #333;
+  border-color: #f1c40f;
+  box-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+}
+
+/* Navbar item alignment for mobile */
+@media (max-width: 768px) {
+  .theme-toggle-li {
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+  }
+}
+/* ================= MOBILE PERFECT FIX ================= */
+
+/* Fix container spacing */
+.section {
+  padding: 60px 20px;
+}
+
+/* NAVBAR FIX MOBILE */
+@media (max-width: 768px) {
+
+  .nav-container {
+    padding: 12px 16px;
+  }
+
+  .logo img {
+    margin-left: 0;
+    height: 40px;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: var(--nav-bg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 30px;
+    transform: translateY(-120%);
+    transition: 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .nav-menu-open {
+    transform: translateY(0);
+  }
+
+  .nav-menu li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* HERO FIX */
+@media (max-width: 768px) {
+
+  .hero {
+    height: auto;
+    padding: 120px 15px 60px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .typewriter-main {
+    font-size: 1.8rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .subtitle-reveal {
+    flex-wrap: wrap;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cta-button,
+  .cta-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* COURSES MOBILE */
+@media (max-width: 768px) {
+
+  .courses-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px 10px;
+  }
+
+  .course-card {
+    padding: 18px;
+  }
+}
+
+/* TESTIMONIAL MOBILE */
+@media (max-width: 768px) {
+
+  .testimonials-grid {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .testimonial {
+    max-width: 100%;
+  }
+
+  .testimonial-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .hover-details {
+    width: 140px;
+    font-size: 0.75rem;
+    top: -55px;
+  }
+}
+
+/* QUICK LINKS MOBILE */
+@media (max-width: 768px) {
+
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-link {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* FOOTER MOBILE */
+@media (max-width: 768px) {
+
+  .footer {
+    text-align: center;
+    padding: 30px 15px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}
+
+/* FAB MOBILE FIX */
+@media (max-width: 768px) {
+
+  .fab-container {
+    right: 20px;
+    bottom: 80px;
+  }
+
+  .fab-main-btn {
+    width: 55px;
+    height: 55px;
+  }
+
+  .fab-item {
+    width: 45px;
+    height: 45px;
+  }
+
+  /* tighter circle for mobile */
+  .fab-active .pos-1 { transform: translate(-80px, -90px); }
+  .fab-active .pos-2 { transform: translate(-10px, -110px); }
+  .fab-active .pos-3 { transform: translate(-110px, -30px); }
+  .fab-active .pos-4 { transform: translate(-100px, 40px); }
+  .fab-active .pos-5 { transform: translate(-60px, 90px); }
+  .fab-active .pos-6 { transform: translate(30px, -90px); }
+
+  .fab-label {
+    font-size: 8px;
+  }
+}
+
+/* SMALL DEVICES */
+@media (max-width: 480px) {
+
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .cta-button,
+  .cta-secondary {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+/* EXTRA FIXES */
+
+/* Prevent horizontal scroll */
+body {
+  overflow-x: hidden;
+}
+
+/* Images responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better touch feel */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+/* ===== GLASSMORPHISM UPGRADE ===== */
+
+.course-card,
+.testimonial,
+.quick-link {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+body.dark-mode .course-card,
+body.dark-mode .testimonial {
+  background: rgba(20, 20, 20, 0.6) !important;
+}
+
+/* Hover Glow Effect */
+.course-card:hover,
+.testimonial:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 25px rgba(0, 150, 255, 0.4);
+}
+/* ===== SMOOTH ANIMATION ===== */
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* Smooth Fade for sections */
+.section {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover premium */
+.cta-button,
+.cta-secondary {
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  transform: scale(1.05);
+}
+/* ===== NAVBAR PREMIUM ===== */
+
+.navbar {
+  backdrop-filter: blur(20px);
+  background: rgba(0,0,0,0.5) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Nav hover glow */
+.nav-menu a:hover {
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+}
+
+/* Logo glow */
+.logo img {
+  filter: drop-shadow(0 0 10px rgba(0,255,255,0.5));
+}
+/* ===== FAB ADVANCED ===== */
+
+.fab-main-btn {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 rgba(255, 0, 100, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(255, 0, 100, 0.8); }
+  100% { box-shadow: 0 0 0 rgba(255, 0, 100, 0.5); }
+}
+
+.fab-item:hover {
+  transform: scale(1.2) !important;
+}
+@media (max-width: 768px) {
+
+  body {
+    padding-bottom: 60px;
+  }
+
+  .navbar {
+    backdrop-filter: blur(25px);
+  }
+
+  .course-card {
+    border-radius: 18px;
+  }
+
+  .cta-button,
+  .cta-secondary {
+    border-radius: 12px;
+  }
+}
+/* ===== MOBILE SLIDE NAVBAR (LEFT → RIGHT) ===== */
+
+@media (max-width: 768px) {
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 75%;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 20px;
+    gap: 20px;
+
+    transform: translateX(-100%);
+    transition: transform 0.4s ease-in-out;
+    z-index: 9999;
+  }
+
+  .nav-menu-open {
+    transform: translateX(0);
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 16px;
+    color: #fff;
+    border-radius: 8px;
+  }
+
+  .nav-menu a:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Hamburger always visible */
+  .menu-toggle {
+    display: block;
+    z-index: 10001;
+  }
+}
+/* Overlay behind menu */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 9998;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
